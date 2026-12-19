@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenVax</title>
-<meta name="description" content="Open-source software for personalized cancer vaccines including Magnetar, Vaxrank, Isovar, Varcode, mhctools, MHCflurry, PyEnsembl.">
+<meta name="description" content="Open-source software for personalized cancer vaccines including Magnetar, the OpenVax CLI, Vaxrank, Isovar, Varcode, mhctools, MHCflurry, PyEnsembl.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16h24' stroke='%23221d55' stroke-width='2.5'/%3E%3Ccircle cx='5' cy='16' r='4' fill='%23221d55'/%3E%3Ccircle cx='27' cy='16' r='4' fill='%23221d55'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23cc2266'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,19 +65,19 @@
       </ol>
     </div>
 
-    <h3>Sequencing and command line</h3>
+    <h3>Sequencing and workflows</h3>
     <div class="pkgs">
       <article class="pkg" id="magnetar">
         <h4><a href="https://github.com/openvax/magnetar">Magnetar</a></h4>
-        <p>Start with sequencing reads. Magnetar prepares tumor and normal DNA and tumor RNA, calls variants and gathers the evidence for Vaxrank. You can also use it on its own.</p>
+        <p>Magnetar aligns DNA and RNA reads, calls somatic variants and infers HLA types. Use it on its own or pass the results to <a href="#vaxrank">Vaxrank</a> for ranking.</p>
         <code class="pip">magnetar workflow build --help</code>
         <p class="links"><a href="https://github.com/openvax/magnetar/blob/main/docs/index.md">Documentation</a><a href="https://github.com/openvax/magnetar">Source</a></p>
       </article>
       <article class="pkg" id="openvax-cli">
         <h4><a href="/openvax/">OpenVax CLI</a></h4>
-        <p>An optional command line that combines Magnetar and Vaxrank. Preview the steps for your inputs or go straight to Vaxrank if you already have variants, aligned RNA and HLA alleles.</p>
-        <code class="pip">openvax explain --help</code>
-        <p class="links"><a href="/openvax/">Documentation</a><a href="https://github.com/openvax/openvax">Source</a></p>
+        <p>The <code>openvax</code> command is a thin, optional wrapper around <a href="#magnetar">Magnetar</a> and <a href="#vaxrank">Vaxrank</a>. It previews or runs the steps your inputs need. With variants, aligned RNA and HLA alleles, it calls Vaxrank directly.</p>
+        <code class="pip">openvax guide</code>
+        <p class="links"><a href="/openvax/">CLI guide</a><a href="/openvax/#commands">Commands</a><a href="https://github.com/openvax/openvax">Source</a></p>
       </article>
     </div>
 
@@ -121,7 +121,7 @@
       </article>
       <article class="pkg wide" id="pipeline">
         <h4><a href="https://github.com/openvax/neoantigen-vaccine-pipeline">neoantigen-vaccine-pipeline</a></h4>
-        <p>The end-to-end OpenVax v1 workflow used in earlier clinical trials at Mount Sinai: aligns tumor and normal sequencing reads, calls somatic variants and runs Vaxrank. Packaged with Snakemake and Docker. Still maintained with occasional fixes for ongoing use.</p>
+        <p>The end-to-end OpenVax v1 workflow used in earlier clinical trials at Mount Sinai: aligns tumor and normal sequencing reads, calls somatic variants and runs Vaxrank. Packaged with Snakemake and Docker. Still maintained with occasional fixes for ongoing use, though not the basis for new development in OpenVax v2.</p>
         <p class="links"><a href="https://github.com/openvax/neoantigen-vaccine-pipeline#readme">Documentation</a><a href="https://github.com/openvax/neoantigen-vaccine-pipeline">Source</a><a href="/v1-tutorial/">Tutorial</a><a href="https://doi.org/10.3389/fimmu.2017.01807">Paper (2018)</a><a href="https://doi.org/10.1007/978-1-0716-0327-7_10">Book chapter (2020)</a></p>
       </article>
     </div>

@@ -243,6 +243,9 @@ footer li { margin: 0.2rem 0; }
   section.block > .wrap { grid-template-columns: 12rem minmax(0, 1fr); }
   section.block h2 { position: sticky; top: 5.5rem; align-self: start; }
 }
+@media (min-width: 60rem) and (max-width: 64rem) {
+  .node { padding-inline: .375rem; }
+}
 @media (max-width: 40rem) {
   .topbar .wrap { gap: 1rem; }
   .topbar nav { gap: 1rem; }
@@ -250,4 +253,9 @@ footer li { margin: 0.2rem 0; }
   .wrap { padding: 0 1rem; }
   .hero { padding-top: 2.5rem; padding-bottom: 3rem; }
   section.block { padding: 3rem 0; }
+}
+@media (max-width: 24rem) {
+  .topbar nav, .topbar .wrap { gap: .65rem; }
+  .topbar nav a { font-size: .8rem; }
+  .topbar .gh { display: none; }
 }
